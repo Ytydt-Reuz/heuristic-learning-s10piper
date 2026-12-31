@@ -8,7 +8,7 @@
 
 For an arm-equipped wheel-legged quadruped (DeepRobotics S10+Piper)
 
-**Paper comming soon**
+**Paper coming soon**
 
 [![Simulation](https://img.shields.io/badge/Simulation-MuJoCo-087a70)](s10/env.py) [![Python](https://img.shields.io/badge/Python-3.10-35689a)](requirements.txt) [![Video](https://img.shields.io/badge/Video-Code%20%2B%20Robot-008d9b)](docs/figures/paired.mp4?raw=true) [![License](https://img.shields.io/badge/License-MIT-30844e)](LICENSE)
 
@@ -120,12 +120,11 @@ Fresh search ranks candidates using the [training loss](train/rollout.py) on the
 
 The [agent trace on Hugging Face](https://huggingface.co/datasets/HL-locomotion/heuristic-learning-agent-trace) records policy edits and candidate selections. It is optional for training. Replay reconstructs the candidate batches and checks the final parameters against [the released policy](configs/policy.json).
 
-To replay the trace, install the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli) and sign in with an account that has access to the dataset.
+To replay the trace, install the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli) and run the following commands.
 
 ```bash
-hf auth login
 hf download HL-locomotion/heuristic-learning-agent-trace --repo-type dataset \
-  --revision c18355e218e72c5d78ea9b1c351756038c146533 \
+  --revision e414a7de3d441749064aa7d978854da85be83fee \
   --local-dir outputs/agent-trace
 python -m train.replay --trace-dir outputs/agent-trace
 ```
