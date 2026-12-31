@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from .replay import ROOT, digest, replay
+from .replay import ROOT, digest, read
 
 
 def require(condition, message):
@@ -93,15 +93,18 @@ def main():
     parser.add_argument("--run", type=Path)
     args = parser.parse_args()
     verify_assets()
-    log = []
-    policy = replay(log)
+    policy = read("configs/policy.json")
+    require(set(policy) == set(read("configs/fit.json")), "Unexpected policy groups")
+    seq = policy["ascent"]["seq"]
     require(
-        digest(policy) == (ROOT / "trace/policy.sha256").read_text().strip(),
-        "Policy digest mismatch",
+        len(seq) == 6
+        and all(
+            len(segment) == 4 and all(len(row) == 6 for row in segment)
+            for segment in seq
+        ),
+        "Invalid ascent parameters",
     )
-    print(
-        f"Verified {sum(len(r.get('proposals', [])) for r in log)} proposals and final settings"
-    )
+    print("Verified policy layout and skill groups")
     if args.run:
         verify_run(args.run)
 

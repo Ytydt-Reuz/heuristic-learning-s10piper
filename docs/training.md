@@ -19,7 +19,7 @@ compute training feedback outside the policy.
 | --- | --- |
 | [world.json](../configs/world.json) | Geometry, friction, contact time, physics substeps and simulated actuator gains |
 | [curriculum.json](../configs/curriculum.json) | Command duration, signed axes, terrain selection and tool goals |
-| [initial.json](../configs/initial.json) | Rolling parameters, ramp postures and first arm settings |
+| [initial.json](../configs/initial.json) | Rolling parameters, ramp postures and initial arm settings |
 | [ascent_seed.json](../configs/ascent_seed.json) | Six initial phase segments and approach gains |
 | [search.json](../configs/search.json) | Ordered sampling bounds, seeds, grids and mutation scales |
 | [fit.json](../configs/fit.json) | Public lesson groups and additional speed, ramp and arm sweeps |
@@ -51,19 +51,19 @@ reference pose. The moving lesson tracks a tool offset without a payload.
 
 ## Proposal generation
 
-The replay uses 81 descending postures, 72 lateral candidates, 30 turn pairs and 256
+The proposal generator uses 81 descending postures, 72 lateral candidates, 30 turn pairs and 256
 stair proposals. Its two uniform sweeps initialize separate NumPy generators. The order
 of keys under `bounds` is the order of random draws. The turn grid has spread as its
 outer loop. For ascent, each of two segments gets eight generations with 16 proposals
 each. The first five start from the initializer. Later proposals can sample a retained
 parent. The first proposal has zero amplitude. The rest receive clipped Gaussian
 perturbations. All proposals are rounded to four decimal places. Replay checks each batch
-before applying the recorded decisions.
+before applying the decisions from an external trace. The default rollout reads only [the selected settings](../configs/policy.json).
 
 ## Fresh optimization
 
-The public curriculum adds four rolling speeds, nine variants per slope direction and
-twelve arm variants. A complete run proposes 473 candidates across eight groups.
+The training curriculum adds four rolling speeds, nine variants per slope direction and
+twelve combinations of arm speed and pitch filtering. A complete run proposes 473 candidates across eight groups.
 The training loop averages the loss over the lesson or signed pair of lessons in each
 group. It retains the lowest-loss proposal for a sweep and the five lowest-loss proposals
 seen so far within a stair stage. Ties keep proposal order. Divergent simulations or

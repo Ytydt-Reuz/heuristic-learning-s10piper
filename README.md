@@ -1,51 +1,55 @@
 <div align="center">
 
-<img src="docs/figures/mark.svg" alt="S10 code policy" width="96">
+<img src="docs/figures/mark.svg" alt="Heuristic Learning" width="96">
 
-# Heuristic Learning · S10 + Piper
+# Heuristic Learning
 
-**Heuristic Learning for Wheel-Legged Locomotion<br>and Whole-Body Control with Code Policies**
+**Wheel-Legged Locomotion and Whole-Body Control with Code Policies**
 
-[![Robot](https://img.shields.io/badge/Robot-S10%20%2B%20Piper-6f42c1)](assets/README.md) [![Simulation](https://img.shields.io/badge/Simulation-MuJoCo-087a70)](s10/env.py) [![Python](https://img.shields.io/badge/Python-3.10-35689a)](requirements.txt) [![Agent trace](https://img.shields.io/badge/Agent-trace-008d9b)](trace/README.md) [![License](https://img.shields.io/badge/License-MIT-30844e)](LICENSE)
+For an arm-equipped wheel-legged quadruped (DeepRobotics S10+Piper)
 
-[Training guide](docs/training.md) · [Code policy](s10/motion.py) · [Agent trace](trace/README.md) · [Replay](train/replay.py) · [Train in MuJoCo](train/search.py)
+**Paper comming soon**
+
+[![Simulation](https://img.shields.io/badge/Simulation-MuJoCo-087a70)](s10/env.py) [![Python](https://img.shields.io/badge/Python-3.10-35689a)](requirements.txt) [![Video](https://img.shields.io/badge/Video-Code%20%2B%20Robot-008d9b)](docs/figures/paired.mp4?raw=true) [![License](https://img.shields.io/badge/License-MIT-30844e)](LICENSE)
+
+[Training guide](docs/training.md) · [Code policy](s10/motion.py) · [Simulation scenes](s10/env.py) · [Training loop](train/search.py)
 
 </div>
 
-> **What does a wheel-legged robot learn when its policy is a program?**<br>
-> On stairs, it learns when to lift each axle and how fast to turn the wheels. During a side step, it learns how to time leg lift against hip motion. Each change is visible in the code or its parameters.
+> A motion policy can be a short program. On stairs, it coordinates when each axle lifts and how fast the wheels turn. During a side step, it sets the phase between hip motion and leg lift.
 
-<p align="center">
-  <img src="docs/figures/training.svg" alt="Stair training loop. A coding agent edits axle targets, MuJoCo runs each proposal, and the search retains five candidates per generation." width="100%">
-  <br><sub>Stair ascent, segment 2. The numbers are proposal IDs from the final three generations of the <a href="trace/selections.jsonl">recorded search</a>. Green marks the first choice in each row.</sub>
-</p>
+## 🦾 Code execution and robot demonstrations
 
-## 🦾 Inside the policy
+**Top** · Python policy replay with the active line and changing variables<br>
+**Bottom row** · Robot footage of the same motion
 
 <table>
 <tr>
-<td width="33%" align="center"><a href="s10/motion.py"><img src="docs/figures/lateral.svg" alt="Nominal lift in radians for the alternating diagonal leg pairs over one second" width="100%"></a></td>
-<td width="34%" align="center"><a href="s10/motion.py"><img src="docs/figures/ascent.svg" alt="Interpolated wheel speed parameters for front and rear axles, with the two edited segments shaded" width="100%"></a></td>
-<td width="33%" align="center"><a href="s10/arm.py"><img src="docs/figures/arm.svg" alt="Pitch filter gain from stationary to moving for the initial arm settings and two later edits" width="100%"></a></td>
+<td width="33%" align="center"><a href="docs/figures/paired.mp4?raw=true"><img src="docs/figures/turn.gif" alt="Wheel steering code and the corresponding turn" width="100%"></a></td>
+<td width="34%" align="center"><a href="docs/figures/paired.mp4?raw=true"><img src="docs/figures/reach.gif" alt="Arm controller code and the corresponding reach" width="100%"></a></td>
+<td width="33%" align="center"><a href="docs/figures/paired.mp4?raw=true"><img src="docs/figures/ramp.gif" alt="Pitch compensation code and a ramp ascent" width="100%"></a></td>
 </tr>
 <tr>
-<td align="center"><b>Side step</b><br><sub>Diagonal leg lift (rad) · <a href="configs/search.json">sweep</a></sub></td>
-<td align="center"><b>Stair ascent</b><br><sub>Wheel parameters (rad/s) · <a href="configs/ascent_seed.json">initializer</a></sub></td>
-<td align="center"><b>Whole-body reach</b><br><sub>Pitch filter gain · <a href="trace/edits.jsonl">edits</a></sub></td>
+<td align="center"><b>Turning</b><br><sub><a href="s10/motion.py">Wheel speed and heading</a></sub></td>
+<td align="center"><b>Reaching</b><br><sub><a href="s10/arm.py">Whole-body coordination</a></sub></td>
+<td align="center"><b>30° ramp</b><br><sub><a href="s10/env.py">Incline geometry</a></sub></td>
 </tr>
 </table>
 
-These curves come from the policy equations and recorded settings. The shaded interval covers the two stair segments that the search changes. The arm filter responds less to pitch as the base starts moving.
+**[Watch the full film · 1 min 19 s](docs/figures/paired.mp4?raw=true)**
+
+The film pairs each motion with a replay of the relevant Python controller. Highlighted lines ran during the replay. The values come from the program running on simulated inputs. The robot footage is aligned by motion phase.
 
 ## 📰 News
 
-- **2026-12-31** · Released the MuJoCo training scenes, S10 + Piper model, code policies and replayable selection trace.
+- **2027-01-01** · Added code playback alongside six-way motion, coordinated reaching and a 30° ramp traversal.
+- **2026-12-31** · Added the MuJoCo training scenes, robot model and Python code policies.
 
 ## 🧠 How heuristic learning works
 
 1. **Edit the motion rule.** A coding agent chooses a program structure and exposes a few parameters. For lateral stepping, these are frequency, lift, stride, phase and stance feedback gain.
 2. **Run the program.** MuJoCo simulates each proposal. The motion policy uses the requested skill, joint measurements and a body gyroscope. The training loop measures motion and tool tracking outside the policy.
-3. **Select and refine.** A sweep selects a parameter set. Stair ascent uses a population search that perturbs one segment at a time and keeps five candidates per generation. The saved decisions let you rebuild the selected settings without calling an agent.
+3. **Select and refine.** A sweep selects a parameter set. Stair ascent uses a population search that perturbs one segment at a time and keeps five candidates per generation. The selected settings are stored in [policy.json](configs/policy.json).
 
 The policy runs as Python and NumPy code. Training requires a CPU and the bundled model. No neural weights or API keys are required.
 
@@ -80,29 +84,24 @@ python -m pip install -r requirements.txt
 python -m train.verify
 ```
 
-### Rebuild the recorded policy
+### Run the selected policy
+
+The default rollout reads [configs/policy.json](configs/policy.json). It runs offline after installation.
 
 ```bash
-python -m train.replay
-python -m train.rollout ascent --policy outputs/replay/policy.json
-```
-
-Replay starts from the published settings and a six-segment stair initializer. It regenerates **439 proposals** across four searches, checks every batch digest, and applies the recorded selections and three arm edits. It writes `policy.json` and `proposals.jsonl` under `outputs/replay/`.
-
-Add `--view` on a desktop with OpenGL, or use `all` to run all lessons headlessly.
-
-```bash
-python -m train.rollout carry --view
+python -m train.rollout ascent
 python -m train.rollout all
 ```
 
+For an interactive view on a desktop with OpenGL, run `python -m train.rollout carry --view`.
+
 ### Train a new policy
 
-Start with four lateral candidates. Each runs in both directions. This example keeps the other motion groups at their replayed settings.
+Start with four lateral candidates. Each runs in both directions. This example keeps the other motion groups at their released settings.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -m train.search strafe --start outputs/replay/policy.json --limit 4 --workers 2 --out outputs/first
+python -m train.search strafe --start configs/policy.json --limit 4 --workers 2 --out outputs/first
 python -m train.verify --run outputs/first
 python -m train.rollout left --policy outputs/first/policy.json
 ```
@@ -115,29 +114,24 @@ python -m train.verify --run outputs/fit
 python -m train.rollout all --policy outputs/fit/policy.json
 ```
 
-Fresh search ranks candidates using the [training loss](train/rollout.py) on the bundled model. It does not read the recorded selections, so it can produce different parameters. Every new search saves the initializer, candidate feedback, decisions and final policy.
+Fresh search ranks candidates using the [training loss](train/rollout.py) on the bundled model. Every new search saves the initializer, candidate feedback, decisions and final policy.
 
 ## 🔍 Agent trace
 
-The [trace](trace/README.md) reconstructs observable actions from training artifacts. It is a compact record of edits and choices. You can follow a change from its description to the selected parameters.
+Hugging Face dataset · publication pending.
 
-| Record | Contents |
-| --- | --- |
-| [Agent actions](trace/agent.jsonl) | 12 changes to motion, stair ascent and arm coordination |
-| [Candidate selections](trace/selections.jsonl) | 3 sweep choices and 16 ordered sets of retained stair proposals |
-| [Parameter edits](trace/edits.jsonl) | 3 sequential changes to arm tracking and pitch filtering |
-| [Curriculum changes](trace/public_changes.jsonl) | The observation, timing change and follow-up for stair descent |
+The trace is an optional, separate download. Run the following command with the downloaded files in `outputs/agent-trace/` to reconstruct the policy and check it against the included settings.
 
-For example, the side-step sweep generated 72 proposals. The recorded choice, index 60, sets a 1.9481 Hz gait and a −0.698 rad lift phase. [Extract it from the replay →](trace/README.md)
-
-[Instructions for a new agent iteration →](AGENTS.md)
+```bash
+python -m train.replay --trace-dir outputs/agent-trace
+```
 
 ## 🙏 Acknowledgements
 
-We thank DEEP Robotics for the [S10 + Piper model](assets/README.md) and the MuJoCo team for the simulator.
+We thank DEEP Robotics for the [robot model](assets/README.md) and the MuJoCo team for the simulator.
 
-[DEEP Robotics · S10 SDK](https://github.com/DeepRoboticsLab/sdk_deploy/tree/main/src/S10_sdk_deploy)
+[DEEP Robotics · Official code](https://github.com/DeepRoboticsLab/sdk_deploy/tree/main/src/S10_sdk_deploy)
 
 ## 📄 License
 
-The project code uses the [MIT License](LICENSE). The S10 + Piper model and meshes retain their upstream [BSD 3-Clause License](assets/s10_piper/LICENSE.txt).
+The project code uses the [MIT License](LICENSE). The robot model and meshes retain their upstream [BSD 3-Clause License](assets/s10_piper/LICENSE.txt).

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .replay import digest, events, propose_stage, read, save, sweep
+from .replay import digest, propose_stage, read, save, sweep
 from .rollout import loss, run
 
 FIT = read("configs/fit.json")
@@ -32,10 +32,11 @@ def candidates(group, policy):
     if group == "flat":
         return [dict(base, speed=s) for s in spec["speeds"]]
     if group == "arm":
-        versions = [base.copy()]
-        for e in events("edits.jsonl"):
-            versions.append({**versions[-1], **e["set"]})
-        return [dict(v, speed=s) for s in spec["speeds"] for v in versions]
+        return [
+            dict(base, speed=speed, gain_drop=drop, cap_drop=cap)
+            for speed in spec["speeds"]
+            for drop, cap in spec["filters"]
+        ]
     if group in ("ramp_up", "ramp_down"):
         return [
             dict(base, gravity=base["gravity"] * g, offset=base["offset"] + d)

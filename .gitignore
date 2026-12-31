@@ -9,3 +9,9 @@ __pycache__/
 *.log
 *.mp4
 .DS_Store
+/trace/
+/traces/
+/data/
+*.jsonl
+/.cache/
+!/docs/figures/paired.mp4

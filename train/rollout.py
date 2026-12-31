@@ -11,7 +11,7 @@ import numpy as np
 from s10.arm import CENTER, model, ry
 from s10.env import LESSONS, WORLD, World
 
-from .replay import replay
+from .replay import read
 
 
 def run(policy, lesson, view=False):
@@ -101,7 +101,11 @@ def main():
     parser.add_argument("--policy", type=Path)
     parser.add_argument("--view", action="store_true")
     args = parser.parse_args()
-    policy = json.loads(args.policy.read_text()) if args.policy else replay()
+    policy = (
+        json.loads(args.policy.read_text())
+        if args.policy
+        else read("configs/policy.json")
+    )
     for lesson in LESSONS if args.lesson == "all" else [args.lesson]:
         print(json.dumps(run(policy, lesson, args.view), allow_nan=False), flush=True)
 

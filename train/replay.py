@@ -15,9 +15,10 @@ def read(name):
     return json.loads((ROOT / name).read_text(encoding="utf-8"))
 
 
-def events(name):
+def events(folder, name):
     return [
-        json.loads(line) for line in (ROOT / "trace" / name).read_text().splitlines()
+        json.loads(line)
+        for line in (folder / name).read_text(encoding="utf-8").splitlines()
     ]
 
 
@@ -56,11 +57,11 @@ def propose_stage(rng, parent, elite, cfg):
     return batch
 
 
-def replay(log=None):
+def replay(folder, log=None):
     policy = read("configs/initial.json")
     policy["ascent"] = read("configs/ascent_seed.json")
     config = read("configs/search.json")
-    selections = iter(events("selections.jsonl"))
+    selections = iter(events(folder, "selections.jsonl"))
 
     def consume(group, batch, **where):
         event = next(selections, None)
@@ -98,7 +99,7 @@ def replay(log=None):
     if next(selections, None) is not None:
         raise ValueError("Unexpected trailing selection")
 
-    for edit in events("edits.jsonl"):
+    for edit in events(folder, "edits.jsonl"):
         policy[edit["group"]].update(edit["set"])
         if log is not None:
             log.append(edit)
@@ -112,11 +113,20 @@ def save(path, obj):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("outputs/replay"))
+    parser.add_argument(
+        "--trace-dir",
+        type=Path,
+        required=True,
+        help="Extracted agent trace from Hugging Face",
+    )
     opt = parser.parse_args()
+    for name in ("selections.jsonl", "edits.jsonl", "policy.sha256"):
+        if not (opt.trace_dir / name).is_file():
+            parser.error(f"Missing {name} in {opt.trace_dir}")
     log = []
-    policy = replay(log)
-    expected = (ROOT / "trace" / "policy.sha256").read_text().strip()
-    if digest(policy) != expected:
+    policy = replay(opt.trace_dir, log)
+    expected = (opt.trace_dir / "policy.sha256").read_text().strip()
+    if digest(policy) != expected or policy != read("configs/policy.json"):
         raise ValueError(
             "Policy hash differs from recorded selection. Use train.search for new edits."
         )
