@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="380" viewBox="0 0 1220 380" role="img" aria-labelledby="title detail">
+<title id="title">Training a code policy for stair ascent</title>
+<desc id="detail">A coding agent changes a program, MuJoCo simulates each candidate, and the five retained candidate IDs guide the next generation. The table shows the final three generations of ascent segment two, using zero-based indices.</desc>
+<rect width="1220" height="380" rx="24" fill="#f2f6fa"/>
+<g font-family="DejaVu Sans, sans-serif">
+<g font-weight="bold" font-size="23" text-anchor="middle" fill="#152b44">
+<text x="210" y="49">Edit the program</text><text x="610" y="49">Run in MuJoCo</text><text x="1010" y="49">Retain candidates</text>
+</g>
+<rect x="40" y="78" width="340" height="180" rx="15" fill="#122840"/>
+<g fill="none" stroke="#96a9c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M395 165H433 M422 154L433 165 422 176 M783 165H821 M810 154L821 165 810 176"/>
+</g>
+<g font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#ecf4fa">
+<circle cx="63" cy="101" r="4" fill="#62ddc8"/><circle cx="78" cy="101" r="4" fill="#5b809f"/><circle cx="93" cy="101" r="4" fill="#5b809f"/>
+<text x="358" y="107" text-anchor="end" font-size="15" fill="#bdd1e3">s10/motion.py</text>
+<text x="62" y="145" fill="#62ddc8"># Front axle targets</text>
+<text x="62" y="176">hip   = f - a</text>
+<text x="62" y="205">knee  = 2 * a</text>
+<text x="62" y="234">wheel = -w</text>
+</g>
+<path d="M450 238H554V205H642V172H730V139H771V258H450Z" fill="#d8e4ed"/>
+<path d="M450 238H554V205H642V172H730V139H771" stroke-width="3" stroke="#8b9eb4" fill="none" stroke-linejoin="round"/>
+<g stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M547 143 505 168 516 215 M641 116 690 119 689 149" stroke="#94a9bc" stroke-width="12"/>
+<path d="M522 150 643 116" stroke="#172e48" stroke-width="26"/>
+<path d="M534 144 623 119" stroke="#14a892" stroke-width="7"/>
+<path d="M577 126 571 91 609 72 655 84" stroke="#213c58" stroke-width="11"/>
+<path d="M652 84 671 80 678 87M652 84 666 98 675 98" stroke="#159e90" stroke-width="5"/>
+<path d="M531 148 482 170 491 215 M635 119 605 157 665 149" stroke="#152f49" stroke-width="15"/>
+<path d="M531 148 482 170 491 215 M635 119 605 157 665 149" stroke="#67829b" stroke-width="5"/>
+</g>
+<circle cx="516" cy="215" r="21" fill="#142e48" stroke="#f2f6fa" stroke-width="3"/><circle cx="516" cy="215" r="10" fill="#67839c"/><circle cx="516" cy="215" r="5" fill="#65dac9"/>
+<circle cx="689" cy="149" r="21" fill="#142e48" stroke="#f2f6fa" stroke-width="3"/><circle cx="689" cy="149" r="10" fill="#67839c"/><circle cx="689" cy="149" r="5" fill="#65dac9"/>
+<circle cx="491" cy="215" r="21" fill="#142e48" stroke="#f2f6fa" stroke-width="3"/><circle cx="491" cy="215" r="10" fill="#67839c"/><circle cx="491" cy="215" r="5" fill="#65dac9"/>
+<circle cx="665" cy="149" r="21" fill="#142e48" stroke="#f2f6fa" stroke-width="3"/><circle cx="665" cy="149" r="10" fill="#67839c"/><circle cx="665" cy="149" r="5" fill="#65dac9"/>
+<circle cx="531" cy="148" r="7" fill="#5bdac7" stroke="#142e48" stroke-width="4"/>
+<circle cx="635" cy="119" r="7" fill="#5bdac7" stroke="#142e48" stroke-width="4"/>
+<circle cx="482" cy="170" r="7" fill="#5bdac7" stroke="#142e48" stroke-width="4"/>
+<circle cx="605" cy="157" r="7" fill="#5bdac7" stroke="#142e48" stroke-width="4"/>
+<circle cx="571" cy="91" r="7" fill="#5bdac7" stroke="#142e48" stroke-width="4"/>
+<circle cx="609" cy="72" r="7" fill="#5bdac7" stroke="#142e48" stroke-width="4"/>
+<rect x="840" y="78" width="340" height="180" rx="15" fill="#fff" stroke="#d8e4ed" stroke-width="2"/>
+<g font-size="15" fill="#536d87" font-weight="bold"><text x="856" y="108">Gen.</text><text x="926" y="108">Top five proposal IDs</text></g>
+<path d="M855 121H1165" stroke="#d8e4ed" stroke-width="2"/>
+<text x="874" y="149" font-size="18" fill="#536d87" text-anchor="middle">5</text>
+<rect x="909" y="127" width="46" height="31" rx="7" fill="#087a70"/><text x="932" y="149" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#fff">73</text>
+<rect x="961" y="127" width="46" height="31" rx="7" fill="#eaf1f7"/><text x="984" y="149" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#31475f">92</text>
+<rect x="1013" y="127" width="46" height="31" rx="7" fill="#eaf1f7"/><text x="1036" y="149" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#31475f">3</text>
+<rect x="1065" y="127" width="46" height="31" rx="7" fill="#eaf1f7"/><text x="1088" y="149" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#31475f">28</text>
+<rect x="1117" y="127" width="46" height="31" rx="7" fill="#eaf1f7"/><text x="1140" y="149" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#31475f">90</text>
+<text x="874" y="189" font-size="18" fill="#536d87" text-anchor="middle">6</text>
+<rect x="909" y="167" width="46" height="31" rx="7" fill="#087a70"/><text x="932" y="189" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#fff">73</text>
+<rect x="961" y="167" width="46" height="31" rx="7" fill="#eaf1f7"/><text x="984" y="189" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#31475f">92</text>
+<rect x="1013" y="167" width="46" height="31" rx="7" fill="#eaf1f7"/><text x="1036" y="189" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#31475f">3</text>
+<rect x="1065" y="167" width="46" height="31" rx="7" fill="#eaf1f7"/><text x="1088" y="189" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#31475f">28</text>
+<rect x="1117" y="167" width="46" height="31" rx="7" fill="#eaf1f7"/><text x="1140" y="189" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#31475f">102</text>
+<text x="874" y="229" font-size="18" fill="#536d87" text-anchor="middle">7</text>
+<rect x="909" y="207" width="46" height="31" rx="7" fill="#087a70"/><text x="932" y="229" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#fff">125</text>
+<rect x="961" y="207" width="46" height="31" rx="7" fill="#eaf1f7"/><text x="984" y="229" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#31475f">118</text>
+<rect x="1013" y="207" width="46" height="31" rx="7" fill="#eaf1f7"/><text x="1036" y="229" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#31475f">73</text>
+<rect x="1065" y="207" width="46" height="31" rx="7" fill="#eaf1f7"/><text x="1088" y="229" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#31475f">123</text>
+<rect x="1117" y="207" width="46" height="31" rx="7" fill="#eaf1f7"/><text x="1140" y="229" text-anchor="middle" font-size="17" font-family="DejaVu Sans Mono, monospace" fill="#31475f">92</text>
+<g font-size="18" text-anchor="middle" fill="#38546d">
+<text x="210" y="294">Axle angles and wheel speeds</text>
+<text x="610" y="294">Three steps · 20 cm rise</text>
+<text x="1010" y="294">Ascent · segment 2</text>
+</g>
+<path d="M1010 312V341H814 M406 341H210V312 M200 322L210 312 220 322" stroke="#159e90" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="610" y="348" font-size="18" font-weight="bold" text-anchor="middle" fill="#087a70">Use survivors to propose new edits</text>
+</g></svg>

@@ -1,0 +1,14 @@
+{
+  "forward":   {"terrain":"flat", "axes":[1,0,0], "seconds":3.0},
+  "backward":  {"terrain":"flat", "axes":[-1,0,0], "seconds":3.0},
+  "left":      {"terrain":"flat", "axes":[0,1,0], "seconds":3.0},
+  "right":     {"terrain":"flat", "axes":[0,-1,0], "seconds":3.0},
+  "ccw":       {"terrain":"flat", "axes":[0,0,1], "seconds":3.0},
+  "cw":        {"terrain":"flat", "axes":[0,0,-1], "seconds":3.0},
+  "ramp_up":   {"terrain":"ramp_up", "axes":[1,0,0], "seconds":11.0},
+  "ramp_down": {"terrain":"ramp_down", "axes":[1,0,0], "seconds":11.0},
+  "descent":   {"terrain":"descent", "axes":[1,0,0], "seconds":10.0},
+  "ascent":    {"terrain":"ascent", "axes":[0,0,0], "seconds":11.0},
+  "reach":     {"terrain":"flat", "axes":[0,0,0], "seconds":3.0, "tool":[0.03,0.04,0.05,0.05,0.12]},
+  "carry":     {"terrain":"flat", "axes":[1,0,0], "seconds":3.0, "tool":[0.03,0,0.02,0,0]}
+}

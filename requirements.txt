@@ -1,0 +1,12 @@
+# CPython 3.10, Linux x86-64
+mujoco==3.16.0
+numpy==2.2.6
+absl-py==2.5.1
+etils==1.13.0
+fsspec==2026.9.0
+glfw==2.11.1
+importlib-resources==7.1.0
+pyopengl==4.0.0
+typing-extensions==4.16.0
+zipp==4.1.2
+websockets==16.1.1

@@ -1,0 +1,10 @@
+{
+  "edge": 0.94, "ramp_angle_deg": 30, "ramp_length": 2.0,
+  "steps": 3, "riser": 0.20, "tread": 0.35,
+  "friction": 1.0, "contact_time": 0.005,
+  "wheel_clearance": 0.003, "substeps": 5,
+  "arm_inertia": 0.01, "arm_damping": 0.01, "arm_friction": 0.01,
+  "leg_kp": [60.0, 60.0, 60.0, 0.0], "leg_kd": [1.0, 1.0, 1.0, 0.4],
+  "arm_kp": [90, 320, 100, 40, 40, 40, 100, 100],
+  "arm_kd": [3, 8.485281374238571, 4, 1, 1, 1, 1, 1]
+}

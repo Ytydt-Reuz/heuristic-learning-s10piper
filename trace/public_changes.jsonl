@@ -1,0 +1,3 @@
+{"kind":"observation","lesson":"descent","seconds":8,"observation":"At the end of the rollout, both rear wheels were still one riser above the floor."}
+{"kind":"edit","lesson":"descent","file":"configs/curriculum.json","field":"seconds","before":8,"after":10,"policy_changed":false}
+{"kind":"observation","lesson":"descent","seconds":10,"observation":"All four wheel centers finished one wheel radius above the floor."}

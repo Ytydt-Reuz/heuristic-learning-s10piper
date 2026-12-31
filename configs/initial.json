@@ -1,0 +1,6 @@
+{
+  "flat": {"speed": 0.35, "yaw_rate": 0.48},
+  "ramp_up": {"speed": 0.42, "sweep": 0.32, "offset": -0.12, "bend": 0.78, "gravity": 11.7},
+  "ramp_down": {"speed": 0.36, "sweep": 0.32, "offset": 0.12, "bend": 0.78, "gravity": 9.5, "brake": 12.0},
+  "arm": {"bias_decay": 0.992, "bias_gain": 0.025, "bias_cap": 0.028, "gain_drop": 0.0, "cap_drop": 0.0, "speed": 0.07}
+}

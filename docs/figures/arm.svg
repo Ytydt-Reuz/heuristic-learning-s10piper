@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="194" viewBox="0 0 420 194" role="img" aria-label="Measured pitch filter gain as the arm motion weight increases across three revisions">
+<rect width="420" height="194" fill="#f4f7fb" rx="14"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="15" fill="#344a65">
+<polyline fill="none" stroke="#8293ad" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" points="24.0,22.0 45.0,22.0"/>
+<text x="53" y="27" text-anchor="start" >Initial</text>
+<polyline fill="none" stroke="#4165c6" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" points="150.0,22.0 171.0,22.0"/>
+<text x="179" y="27" text-anchor="start" >Edit 2</text>
+<polyline fill="none" stroke="#098379" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" points="280.0,22.0 301.0,22.0"/>
+<text x="309" y="27" text-anchor="start" >Edit 3</text>
+<polyline fill="none" stroke="#d2dce9" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" points="60.0,151.0 388.0,151.0"/>
+<text x="50" y="156" text-anchor="end" >0.00</text>
+<polyline fill="none" stroke="#d2dce9" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" points="60.0,106.5 388.0,106.5"/>
+<text x="50" y="111.5" text-anchor="end" >0.25</text>
+<polyline fill="none" stroke="#d2dce9" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" points="60.0,62.0 388.0,62.0"/>
+<text x="50" y="67.0" text-anchor="end" >0.50</text>
+<text x="61" y="178" text-anchor="start" >Still</text>
+<text x="386" y="178" text-anchor="end" >Moving</text>
+<polyline fill="none" stroke="#8293ad" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5" points="60.0,53.1 388.0,53.1"/>
+<polyline fill="none" stroke="#4165c6" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5" points="60.0,53.1 388.0,140.3"/>
+<polyline fill="none" stroke="#098379" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5" points="60.0,53.1 388.0,146.0"/>
+</g></svg>
