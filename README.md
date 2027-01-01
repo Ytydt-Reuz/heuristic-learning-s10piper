@@ -40,6 +40,24 @@ For an arm-equipped wheel-legged quadruped (DeepRobotics S10+Piper)
 
 The film pairs each motion with a replay of the relevant Python controller. Highlighted lines ran during the replay. The values come from the program running on simulated inputs. The robot footage is aligned by motion phase.
 
+## Zero-shot hardware results
+
+We developed the locomotion policy entirely in MuJoCo and deployed it directly to the S10 + PiPER. So far, we have made **zero policy revisions** and tuned **zero parameters** based on hardware feedback.
+
+| Hardware task | Successful trials |
+| --- | ---: |
+| Six-way motion (forward, backward, left, right, turn left, turn right) | 10/10 |
+| 30° ramp ascent | 10/10 |
+| 30° ramp descent | 10/10 |
+| 20 cm stair ascent | 0/10 |
+| 20 cm stair descent | 0/10 |
+
+The clearest sim-to-real gap was on stairs. Both stair tasks succeeded in simulation, but neither transferred to hardware in these trials.
+
+**What the operator controls.** We evaluate velocity-commanded locomotion. The operator uses the keyboard to request forward, lateral and angular velocities. The [code policy](s10/motion.py) uses those commands and sensor feedback to generate wheel speeds and leg joint targets, including step timing and balance corrections. Choosing where to go is outside the scope of this locomotion test.
+
+**Python and C++.** The robot runs the C++ implementation. We publish a shorter, equivalent Python implementation with the same control logic, parameters and input/output interface.
+
 ## 📰 News
 
 - **2027-01-01** · Added code playback alongside six-way motion, coordinated reaching and a 30° ramp traversal.
@@ -51,7 +69,7 @@ The film pairs each motion with a replay of the relevant Python controller. High
 2. **Run the program.** MuJoCo simulates each proposal. The motion policy uses the requested skill, joint measurements and a body gyroscope. The training loop measures motion and tool tracking outside the policy.
 3. **Select and refine.** A sweep selects a parameter set. Stair ascent uses a population search that perturbs one segment at a time and keeps five candidates per generation. The selected settings are stored in [policy.json](configs/policy.json).
 
-The policy runs as Python and NumPy code. Training requires a CPU and the bundled model. No neural weights or API keys are required.
+The simulation runs the Python implementation with NumPy. Training requires a CPU and the bundled model. No neural weights or API keys are required.
 
 [Training equations and search settings →](docs/training.md)
 
